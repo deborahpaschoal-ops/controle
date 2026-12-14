@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KONECTA · Portal de Governança | Gestão Deborah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      /* Paleta oficial Konecta */
+      --k-blue: #2800c8;
+      --k-navy: #0f0f72;
+      --k-sky: #a6b7ff;
+      --k-yellow: #f0fa00;
+      --k-white: #ffffff;
+      --k-gray: #f2f0eb;
+      --k-black: #111111;
+
+      --bg: var(--k-gray);
+      --surface: var(--k-white);
+      --surface-2: #f8f7f4;
+      --surface-3: #eef0ff;
+      --text: var(--k-black);
+      --muted: #4b4d66;
+      --border: #dcd9e8;
+      --border-strong: #b8b6d4;
+
+      --primary: var(--k-blue);
+      --primary-hover: var(--k-navy);
+      --primary-soft: #e9e6ff;
+      --success: #0f766e;
+      --success-soft: #ccfbf1;
+      --warning: #6b6500;
+      --warning-soft: #fafce0;
+      --danger: var(--k-navy);
+      --danger-soft: #e6e8ff;
+      --purple: var(--k-navy);
+      --purple-soft: #e6e8ff;
+
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 18px rgba(15, 15, 114, 0.05), 0 1px 3px rgba(17, 17, 17, 0.04);
+      --shadow-lg: 0 20px 42px rgba(15, 15, 114, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* TOPBAR DIGITAL KONECTA CLEAN */
+    header.topbar {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 25%, rgba(166, 183, 255, 0.24), transparent 44%),
+        linear-gradient(110deg, var(--k-white) 0%, var(--k-white) 56%, var(--k-navy) 100%);
+      color: var(--k-blue);
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 22px rgba(15, 15, 114, 0.06);
+    }
+
+    header.topbar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(108deg, transparent 62%, rgba(240, 250, 0, 0.45) 62.3%, transparent 62.7%);
+    }
+
+    .topbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .konecta-logo {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px 6px 2px;
+      border-radius: 10px;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .konecta-svg-logo {
+      height: 27px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 30px;
+      background: rgba(15, 15, 114, 0.18);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--k-blue);
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .editor-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(40, 0, 200, 0.22);
+      color: var(--k-navy);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 15, 114, 0.06);
+    }
+
+    .editor-pill select {
+      background: transparent;
+      color: var(--k-blue);
+      border: none;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .editor-pill select option {
+      color: var(--k-black);
+      background: var(--k-white);
+    }
+
+    /* HERO / FAIXA DIGITAL INICIAL DO PORTAL */
+    .hero-strip {
+      max-width: 1520px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 95% 20%, rgba(166, 183, 255, 0.28), transparent 46%),
+        linear-gradient(105deg, var(--k-white) 0%, #f9f8f5 72%, #eef0ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--k-navy);
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--k-yellow);
+      border: 1.5px solid var(--k-blue);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--k-blue);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .product-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prod-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--k-white);
+      border: 1px solid var(--border-strong);
+      color: var(--k-navy);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .prod-chip:hover {
+      border-color: var(--k-blue);
+      background: #f4f3ff;
+    }
+
+    .prod-chip.active {
+      background: var(--k-blue);
+      color: var(--k-white);
+      border-color: var(--k-blue);
+      box-shadow: 0 3px 10px rgba(40, 0, 200, 0.22);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--k-blue); color: var(--k-white); }
+    .btn-primary:hover { background: var(--k-navy); }
+
+    .btn-light { background: var(--k-white); color: var(--k-navy); border-color: var(--border); }
+    .btn-light:hover { background: var(--surface-2); border-color: var(--border-strong); }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--k-navy);
+      border-color: rgba(40, 0, 200, 0.2);
+    }
+    .btn-ghost-light:hover { background: var(--k-white); border-color: var(--k-blue); }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-danger-soft { background: #eef0ff; color: var(--k-navy); border-color: #cfd3ff; }
+    .btn-danger-soft:hover { background: #dfe3ff; }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 16px 24px 52px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+    }
+
+    .tab-btn:hover { background: var(--surface-2); color: var(--k-blue); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--k-blue) 0%, var(--k-navy) 100%);
+      color: var(--k-white);
+      box-shadow: 0 4px 12px rgba(40, 0, 200, 0.22);
+    }
+
+    /* Aba 6 clean com Navy Blue + Yellow Tomorrow (sem vermelho) */
+    .tab-btn[data-tab="alertas"].active {
+      background: linear-gradient(135deg, var(--k-navy) 0%, #1d1d96 100%);
+      color: var(--k-white);
+      box-shadow: 0 4px 12px rgba(15, 15, 114, 0.24);
+    }
+
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--k-white);
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--k-blue);
+      box-shadow: 0 0 0 3px rgba(40, 0, 200, 0.14);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 17px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--k-blue), var(--k-sky) 65%, var(--k-yellow));
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-value { font-size: 24px; font-weight: 800; margin-top: 6px; color: var(--k-blue); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 17px 19px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-header h2, .panel-header h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--k-navy); }
+    .panel-header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: var(--k-white); }
+    th {
+      background: var(--surface-2);
+      color: var(--k-navy);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #f0efe9;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #f8f8ff; }
+
+    .inline-input, .inline-select {
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 12px;
+      font-family: inherit;
+      background: var(--k-white);
+      color: var(--text);
+    }
+    .inline-input.num { width: 74px; text-align: right; }
+    .inline-input.obs { min-width: 190px; }
+
+    /* Badges clean sem vermelho: Konecta Blue, Sky Blue, Yellow Tomorrow, Teal/Navy */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-ok { background: #e3f7f4; color: #0f766e; }
+    .badge-warn { background: #fafce0; color: #5c5700; border: 1px solid #e2ec00; }
+    .badge-bad { background: #e6e8ff; color: var(--k-navy); border: 1px solid var(--k-sky); }
+    .badge-info { background: #e9e6ff; color: var(--k-blue); }
+    .badge-purple { background: #e6e8ff; color: var(--k-navy); }
+
+    .alert-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .alert-card {
+      background: var(--k-white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--k-navy);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .alert-card.warn { border-left-color: #d5df00; }
+    .alert-card.ok { border-left-color: var(--k-sky); }
+    .alert-card-title { font-size: 13.5px; font-weight: 800; color: var(--k-navy); margin: 6px 0 4px; }
+    .alert-card-text { font-size: 12px; color: var(--muted); margin: 0; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.5);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--k-white);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--k-navy); }
+    .modal-body { padding: 18px 20px; }
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: var(--surface-2);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--k-navy);
+      color: var(--k-white);
+      border-left: 4px solid var(--k-yellow);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .chart-box {
+      position: relative;
+      height: 268px;
+      padding: 12px 14px 8px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(166, 183, 255, 0.16), transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #f9f9ff 100%);
+      border: 1px solid #d4d2f0;
+      box-shadow:
+        0 10px 24px rgba(15, 15, 114, 0.11),
+        0 4px 10px rgba(40, 0, 200, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <a class="konecta-logo" href="javascript:void(0)" onclick="switchTab('fi')" title="KONECTA — Portal de Governança">
+          <svg class="konecta-svg-logo" viewBox="0 0 245 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Konecta">
+            <rect x="2" y="2" width="5.5" height="34" rx="1.5" fill="#2800C8"/>
+            <path d="M7.5 20.5L20.5 10.5H27.5L14.5 20L28.2 36H20.8L7.5 20.5Z" fill="#2800C8"/>
+            <circle cx="43" cy="23.2" r="11.2" stroke="#2800C8" stroke-width="5.6"/>
+            <path d="M58.5 35.5L68.2 12.2C69.4 9.5 73.2 9.5 74.4 12.2L82.6 31.2C83.7 33.7 87.2 33.7 88.3 31.2L97.6 10.5" stroke="#2800C8" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M123.5 25.2H104.2C105.1 29.8 109 32.6 114.2 32.6C117.7 32.6 120.5 31.4 122.4 29.4L125.4 33.2C122.7 35.9 118.7 37.3 113.8 37.3C105 37.3 99 31.8 99 23.2C99 14.5 104.9 9 113.2 9C121.4 9 125.2 14.6 125.2 22.8C125.2 23.7 125.1 24.5 125 25.2H123.5ZM104.3 21.1H119.9C119.3 16.7 116.8 13.7 113.2 13.7C109.1 13.7 105.4 16.5 104.3 21.1Z" fill="#2800C8"/>
+            <path d="M149.8 33.6C147.3 36 143.7 37.3 139.6 37.3C131.1 37.3 125.5 31.7 125.5 23.2C125.5 14.7 131.1 9.1 139.6 9.1C143.7 9.1 147.3 10.4 149.8 12.8L146.7 16.9C144.8 15.1 142.4 14.1 139.8 14.1C134.5 14.1 131.1 17.9 131.1 23.2C131.1 28.5 134.5 32.3 139.8 32.3C142.4 32.3 144.8 31.3 146.7 29.5L149.8 33.6Z" fill="#2800C8"/>
+            <path d="M168.6 35.8C166.7 36.8 164.5 37.3 162.1 37.3C156.4 37.3 153.2 34.1 153.2 28.4V14.4H149.2V9.8H153.2V3.5H158.7V9.8H167.4V14.4H158.7V28.1C158.7 30.9 160.2 32.4 162.9 32.4C164.4 32.4 165.8 32 167 31.3L168.6 35.8Z" fill="#2800C8"/>
+            <path d="M193.5 9.8V36.5H188.2V32.7C186.1 35.6 182.7 37.3 178.5 37.3C171.2 37.3 166.3 31.6 166.3 23.2C166.3 14.8 171.2 9.1 178.5 9.1C182.7 9.1 186.1 10.8 188.2 13.7V9.8H193.5ZM188.2 23.2C188.2 17.8 184.7 14.1 179.9 14.1C175.1 14.1 171.9 17.8 171.9 23.2C171.9 28.6 175.1 32.3 179.9 32.3C184.7 32.3 188.2 28.6 188.2 23.2Z" fill="#2800C8"/>
+          </svg>
+        </a>
+        <div class="brand-divider"></div>
+        <div class="brand">
+          <h1>Portal de Governança · Formação Inicial &amp; Continuada</h1>
+          <p>Gestão: <strong>Deborah</strong> · Supervisão: <strong>Laisa</strong> e <strong>Andrezza</strong> · Produtos: <strong>VR, Asus, BMG, Juntos</strong></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="editor-pill">
+          <span>Editando como:</span>
+          <select id="currentEditor" onchange="changeEditor()">
+            <option value="Deborah (Gestão)">Deborah (Gestão)</option>
+            <option value="Laisa (Supervisora)">Laisa (Supervisora)</option>
+            <option value="Andrezza (Supervisora)">Andrezza (Supervisora)</option>
+          </select>
+        </div>
+        <button class="btn-ghost-light" onclick="exportBackupJSON()">Exportar JSON</button>
+        <button class="btn-ghost-light" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
+        <button class="btn-light" onclick="resetDemoData()">Restaurar Base</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero-strip">
+    <div class="hero-card">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">Governança Digital de Treinamento</span>
+        <h2 class="hero-title">Acompanhamento de Entregas, Horas de FC, Instrutores, Safras e Pontos de Atenção</h2>
+        <p class="hero-desc">Visão unificada para gestão executiva e edição rápida das supervisoras com registro automático de alterações.</p>
+      </div>
+      <div class="product-chips" id="productChips">
+        <button type="button" class="prod-chip active" data-prod="" onclick="quickSelectProduto('')">Todos</button>
+        <button type="button" class="prod-chip" data-prod="VR" onclick="quickSelectProduto('VR')">VR</button>
+        <button type="button" class="prod-chip" data-prod="Asus" onclick="quickSelectProduto('Asus')">Asus</button>
+        <button type="button" class="prod-chip" data-prod="BMG" onclick="quickSelectProduto('BMG')">BMG</button>
+        <button type="button" class="prod-chip" data-prod="Juntos" onclick="quickSelectProduto('Juntos')">Juntos</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <nav class="tabs-bar" id="tabsBar">
+      <button class="tab-btn active" data-tab="fi" onclick="switchTab('fi')">1. Formação Inicial (FI)</button>
+      <button class="tab-btn" data-tab="fc" onclick="switchTab('fc')">2. Formação Continuada (FC)</button>
+      <button class="tab-btn" data-tab="resumo" onclick="switchTab('resumo')">3. Resumo por Produto &amp; Frente</button>
+      <button class="tab-btn" data-tab="instrutores" onclick="switchTab('instrutores')">4. Acompanhamento de Instrutores</button>
+      <button class="tab-btn" data-tab="safras" onclick="switchTab('safras')">5. Acompanhamento de Safras</button>
+      <button class="tab-btn" data-tab="alertas" onclick="switchTab('alertas')">6. Pontos de Atenção</button>
+      <button class="tab-btn" data-tab="log" onclick="switchTab('log')">7. Log de Alterações</button>
+    </nav>
+
+    <section class="filters-card" id="globalFilters">
+      <div class="field">
+        <label>Mês</label>
+        <select id="filterMes" onchange="renderAll()">
+          <option value="">Todos os meses</option>
+          <option value="Julho">Julho</option>
+          <option value="Agosto">Agosto</option>
+          <option value="Setembro">Setembro</option>
+          <option value="Outubro">Outubro</option>
+          <option value="Novembro">Novembro</option>
+          <option value="Dezembro">Dezembro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Produto</label>
+        <select id="filterProduto" onchange="syncProdutoChips(); renderAll()">
+          <option value="">Todos os produtos</option>
+          <option value="VR">VR</option>
+          <option value="Asus">Asus</option>
+          <option value="BMG">BMG</option>
+          <option value="Juntos">Juntos</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Instrutor / Facilitador</label>
+        <select id="filterInstrutor" onchange="renderAll()">
+          <option value="">Todos</option>
+          <option value="Deborah">Deborah</option>
+          <option value="Denise">Denise</option>
+          <option value="Erivania">Erivania</option>
+          <option value="Luana">Luana</option>
+          <option value="Patricia">Patricia</option>
+          <option value="Roberto">Roberto</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Busca rápida</label>
+        <input type="text" id="filterBusca" placeholder="CCK, célula, tema, obs..." oninput="renderAll()" />
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="btn-light" onclick="clearFilters()">Limpar Filtros</button>
+      </div>
+    </section>
+
+    <!-- ABA 1: FORMAÇÃO INICIAL -->
+    <section id="tab-fi" class="tab-content active">
+      <div class="kpi-grid" id="fiKpis"></div>
+      <div class="charts-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Pedido PA vs. Quantidade Entregue por Produto</h3>
+              <p>Acompanhamento de entregas de Formação Inicial (VR, Asus, BMG, Juntos)</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartFiEntregas"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>% TO Seleção, % TO Treinamento e NPS por Produto</h3>
+              <p>Indicadores de rotatividade e satisfação da turma em FI</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartFiToNps"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Formação Inicial — Controle de Turmas e Entregas</h2>
+            <p>Edição direta na tabela ou cadastro de nova turma. <strong>Quantidade Entregue</strong> e <strong>NPS da Turma</strong> concentrados aqui.</p>
+          </div>
+          <button class="btn-primary" onclick="openFiModal()">+ Nova Turma FI</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Produto</th>
+                <th>Célula</th>
+                <th>Instrutor</th>
+                <th>Nº CCK</th>
+                <th>Início Trein.</th>
+                <th>Pedido PA</th>
+                <th>Pedido PA c/ Gordura</th>
+                <th>TO Seleção</th>
+                <th>TO Trein.</th>
+                <th>% TO Seleção</th>
+                <th>% TO Trein.</th>
+                <th>Data PA</th>
+                <th>Qtd. Entregue</th>
+                <th>NPS Turma</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="fiTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: FORMAÇÃO CONTINUADA -->
+    <section id="tab-fc" class="tab-content">
+      <div class="kpi-grid" id="fcKpis"></div>
+      <div class="charts-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Horas de Treinamento (FC) por Produto</h3>
+              <p>Total de horas entregues em Formação Continuada (Treinados × Dias × CH/Dia)</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartFcHoras"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Convocados vs. Treinados por Mês (FC)</h3>
+              <p>Volume e aderência das capacitações contínuas</p>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartFcAderencia"></canvas></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Formação Continuada — Demandas e Horas de Treinamento (FC)</h2>
+            <p>Edição inline imediata pelas supervisoras Laisa e Andrezza. <strong>Horas de FC</strong> calculadas automaticamente.</p>
+          </div>
+          <button class="btn-primary" onclick="openFcModal()">+ Nova Demanda FC</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Produto</th>
+                <th>Célula</th>
+                <th>Tema / Ação</th>
+                <th>Instrutor</th>
+                <th>Metodologia</th>
+                <th>Status</th>
+                <th>Convocados</th>
+                <th>Treinados</th>
+                <th>Justif.</th>
+                <th>Pend.</th>
+                <th>Dias</th>
+                <th>CH/Dia</th>
+                <th>Horas FC</th>
+                <th>Aderência</th>
+                <th>Obs.</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="fcTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: RESUMO POR PRODUTO & FRENTE -->
+    <section id="tab-resumo" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Resumo Executivo por Produto &amp; Frente (FI + FC)</h2>
+            <p>Consolida os principais tópicos de <strong>Formação Inicial</strong> e <strong>Formação Continuada</strong> por produto, com campo de <strong>Observação</strong> editável pelas supervisoras.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Pedido PA (FI)</th>
+                <th>PA c/ Gordura (FI)</th>
+                <th>Qtd. Entregue (FI)</th>
+                <th>% TO Sel. / % TO Trn.</th>
+                <th>NPS Médio (FI)</th>
+                <th>Horas de FC</th>
+                <th>Aderência FC</th>
+                <th>Observação das Supervisoras (Laisa / Andrezza)</th>
+              </tr>
+            </thead>
+            <tbody id="resumoTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: ACOMPANHAMENTO DE INSTRUTORES -->
+    <section id="tab-instrutores" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Acompanhamento de Instrutores — Supervisão, Indicadores e Pedagógico</h2>
+            <p>Inclui <strong>Qtd. Acompanhamentos no Mês (Supervisora)</strong>, <strong>Horas de Acompanhamento</strong>, <strong>% Produtividade</strong>, <strong>NPS das Turmas</strong>, <strong>% TO do Instrutor</strong> e avaliação <strong>Pedagógica</strong>.</p>
+          </div>
+          <button class="btn-primary" onclick="openInstrutorModal()">+ Registrar Acompanhamento</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Instrutor</th>
+                <th>Produto</th>
+                <th>Supervisora</th>
+                <th>Acomp. no Mês</th>
+                <th>Horas Acomp.</th>
+                <th>% Produtividade</th>
+                <th>NPS Turmas</th>
+                <th>% TO Instrutor</th>
+                <th>Horas FC</th>
+                <th>Qtd. Entregue FI</th>
+                <th>Nota Pedagógica</th>
+                <th>Foco Pedagógico / Feedback</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="instrutoresTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: ACOMPANHAMENTO DE SAFRAS -->
+    <section id="tab-safras" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Acompanhamento de Safras (Farol de Safra &amp; Retenção)</h2>
+            <p>Acompanhamento de safras por <strong>Produto</strong>, <strong>Célula</strong>, <strong>Data PA</strong>, HC inicial/atual, % TO, NPS e status do farol.</p>
+          </div>
+          <button class="btn-primary" onclick="openSafraModal()">+ Nova Safra</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Safra / Data PA</th>
+                <th>Mês</th>
+                <th>Produto</th>
+                <th>Célula</th>
+                <th>Instrutor</th>
+                <th>HC Inicial</th>
+                <th>HC Atual</th>
+                <th>Entregue / Ativos</th>
+                <th>% TO Safra</th>
+                <th>NPS Safra</th>
+                <th>Farol</th>
+                <th>Observação</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="safrasTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 6: PONTOS DE ATENÇÃO -->
+    <section id="tab-alertas" class="tab-content">
+      <div class="alert-cards-grid" id="alertasSummaryCards"></div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Pontos de Atenção — Riscos, Cancelamentos, Baixa Aderência e Planos de Ação</h2>
+            <p>Consolida pontos críticos detectados na operação e ações cadastradas por <strong>Deborah</strong>, <strong>Laisa</strong> e <strong>Andrezza</strong>.</p>
+          </div>
+          <button class="btn-primary" onclick="openAlertaModal()">+ Novo Ponto de Atenção</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th>Produto</th>
+                <th>Frente</th>
+                <th>Severidade</th>
+                <th>Ponto de Atenção</th>
+                <th>Plano de Ação</th>
+                <th>Responsável</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="alertasTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 7: LOG DE ALTERAÇÕES -->
+    <section id="tab-log" class="tab-content">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Log de Alterações e Governança</h2>
+            <p>Registro automático das ações realizadas por Deborah, Laisa e Andrezza.</p>
+          </div>
+          <button class="btn-light btn-sm" onclick="clearLog()">Limpar Log</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data / Hora</th>
+                <th>Responsável</th>
+                <th>Aba</th>
+                <th>Detalhe da Alteração</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAIS -->
+  <div class="modal-backdrop" id="fiModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="fiModalTitle">Nova Turma — Formação Inicial</h3>
+        <button class="btn-light btn-sm" onclick="closeModal('fiModal')">✕</button>
+      </div>
+      <form onsubmit="saveFiForm(event)">
+        <div class="modal-body form-grid">
+          <input type="hidden" id="fiId" />
+          <div class="field"><label>Mês</label><select id="fiMes" required><option>Julho</option><option>Agosto</option><option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option></select></div>
+          <div class="field"><label>Produto</label><select id="fiProduto" required><option>VR</option><option>Asus</option><option>BMG</option><option>Juntos</option></select></div>
+          <div class="field"><label>Célula</label><input type="text" id="fiCelula" required /></div>
+          <div class="field"><label>Instrutor</label><input type="text" id="fiInstrutor" required /></div>
+          <div class="field"><label>Número do CCK</label><input type="text" id="fiCck" required /></div>
+          <div class="field"><label>Início de Treinamento</label><input type="date" id="fiInicio" required /></div>
+          <div class="field"><label>Pedido PA</label><input type="number" id="fiPedidoPa" min="0" value="20" required /></div>
+          <div class="field"><label>Pedido PA com Gordura</label><input type="number" id="fiPedidoGordura" min="0" value="24" required /></div>
+          <div class="field"><label>TO Seleção (Qtd)</label><input type="number" id="fiToSelQtd" min="0" value="2" required /></div>
+          <div class="field"><label>TO Treinamento (Qtd)</label><input type="number" id="fiToTrnQtd" min="0" value="1" required /></div>
+          <div class="field"><label>% TO Seleção</label><input type="number" step="0.1" id="fiPctToSel" value="8.3" required /></div>
+          <div class="field"><label>% TO Treinamento</label><input type="number" step="0.1" id="fiPctToTrn" value="4.5" required /></div>
+          <div class="field"><label>Data PA</label><input type="date" id="fiDataPa" required /></div>
+          <div class="field"><label>Quantidade Entregue</label><input type="number" id="fiEntregue" min="0" value="18" required /></div>
+          <div class="field"><label>NPS da Turma</label><input type="number" step="0.1" id="fiNps" value="88.5" required /></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-light" onclick="closeModal('fiModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Turma FI</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="fcModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="fcModalTitle">Nova Demanda — Formação Continuada</h3>
+        <button class="btn-light btn-sm" onclick="closeModal('fcModal')">✕</button>
+      </div>
+      <form onsubmit="saveFcForm(event)">
+        <div class="modal-body form-grid">
+          <input type="hidden" id="fcId" />
+          <div class="field"><label>Mês</label><select id="fcMes" required><option>Julho</option><option>Agosto</option><option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option></select></div>
+          <div class="field"><label>Produto</label><select id="fcProduto" required><option>VR</option><option>Asus</option><option>BMG</option><option>Juntos</option></select></div>
+          <div class="field"><label>Célula</label><input type="text" id="fcCelula" required /></div>
+          <div class="field"><label>Tema</label><input type="text" id="fcTema" required /></div>
+          <div class="field"><label>Ação</label><input type="text" id="fcAcao" value="Capacitação" required /></div>
+          <div class="field"><label>Instrutor</label><input type="text" id="fcInstrutor" required /></div>
+          <div class="field"><label>Metodologia</label><select id="fcMetodologia"><option>Presencial</option><option>EAD</option><option>Híbrido</option></select></div>
+          <div class="field"><label>Status</label><select id="fcStatus"><option>Finalizado</option><option>Em andamento</option><option>Cancelado</option></select></div>
+          <div class="field"><label>Convocados</label><input type="number" id="fcConvocados" min="0" value="20" required /></div>
+          <div class="field"><label>Treinados</label><input type="number" id="fcTreinados" min="0" value="16" required /></div>
+          <div class="field"><label>Justificado</label><input type="number" id="fcJustificado" min="0" value="0" /></div>
+          <div class="field"><label>Dias</label><input type="number" id="fcDias" min="1" value="1" required /></div>
+          <div class="field"><label>CH / Dia (h)</label><input type="number" step="0.5" id="fcChDia" min="0.5" value="3" required /></div>
+          <div class="field" style="grid-column: 1 / -1;"><label>Observação</label><input type="text" id="fcObs" /></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-light" onclick="closeModal('fcModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Demanda FC</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="instrutorModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="instrutorModalTitle">Acompanhamento de Instrutor</h3>
+        <button class="btn-light btn-sm" onclick="closeModal('instrutorModal')">✕</button>
+      </div>
+      <form onsubmit="saveInstrutorForm(event)">
+        <div class="modal-body form-grid">
+          <input type="hidden" id="instId" />
+          <div class="field"><label>Mês</label><select id="instMes"><option>Julho</option><option>Agosto</option><option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option></select></div>
+          <div class="field"><label>Instrutor</label><input type="text" id="instNome" required /></div>
+          <div class="field"><label>Produto</label><select id="instProduto"><option>VR</option><option>Asus</option><option>BMG</option><option>Juntos</option></select></div>
+          <div class="field"><label>Supervisora</label><select id="instSupervisora"><option>Laisa</option><option>Andrezza</option></select></div>
+          <div class="field"><label>Qtd. Acompanhamentos no Mês</label><input type="number" id="instQtdAcomp" min="0" value="4" required /></div>
+          <div class="field"><label>Horas de Acompanhamento</label><input type="number" step="0.5" id="instHorasAcomp" min="0" value="6" required /></div>
+          <div class="field"><label>% Produtividade do Instrutor</label><input type="number" step="0.1" id="instProdutividade" value="92.0" required /></div>
+          <div class="field"><label>NPS das Turmas do Instrutor</label><input type="number" step="0.1" id="instNps" value="89.0" required /></div>
+          <div class="field"><label>% TO do Instrutor</label><input type="number" step="0.1" id="instTo" value="6.5" required /></div>
+          <div class="field"><label>Nota Pedagógica (0 a 10)</label><input type="number" step="0.1" min="0" max="10" id="instNotaPed" value="9.2" required /></div>
+          <div class="field" style="grid-column: 1 / -1;"><label>Foco Pedagógico / Plano de Feedback</label><input type="text" id="instPedagogico" required /></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-light" onclick="closeModal('instrutorModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Acompanhamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="safraModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="safraModalTitle">Acompanhamento de Safra</h3>
+        <button class="btn-light btn-sm" onclick="closeModal('safraModal')">✕</button>
+      </div>
+      <form onsubmit="saveSafraForm(event)">
+        <div class="modal-body form-grid">
+          <input type="hidden" id="safraId" />
+          <div class="field"><label>Safra / Data PA</label><input type="text" id="safraNome" required /></div>
+          <div class="field"><label>Mês</label><select id="safraMes"><option>Julho</option><option>Agosto</option><option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option></select></div>
+          <div class="field"><label>Produto</label><select id="safraProduto"><option>VR</option><option>Asus</option><option>BMG</option><option>Juntos</option></select></div>
+          <div class="field"><label>Célula</label><input type="text" id="safraCelula" required /></div>
+          <div class="field"><label>Instrutor</label><input type="text" id="safraInstrutor" required /></div>
+          <div class="field"><label>HC Inicial</label><input type="number" id="safraHcIni" min="0" value="24" required /></div>
+          <div class="field"><label>HC Atual</label><input type="number" id="safraHcAtual" min="0" value="21" required /></div>
+          <div class="field"><label>Entregue / Ativos</label><input type="number" id="safraAtivos" min="0" value="19" required /></div>
+          <div class="field"><label>% TO Safra</label><input type="number" step="0.1" id="safraTo" value="12.5" required /></div>
+          <div class="field"><label>NPS Safra</label><input type="number" step="0.1" id="safraNps" value="87.0" required /></div>
+          <div class="field"><label>Farol</label><select id="safraFarol"><option>No Prazo</option><option>Atenção</option><option>Crítico</option></select></div>
+          <div class="field" style="grid-column: 1 / -1;"><label>Observação</label><input type="text" id="safraObs" /></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-light" onclick="closeModal('safraModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Safra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="alertaModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="alertaModalTitle">Novo Ponto de Atenção</h3>
+        <button class="btn-light btn-sm" onclick="closeModal('alertaModal')">✕</button>
+      </div>
+      <form onsubmit="saveAlertaForm(event)">
+        <div class="modal-body form-grid">
+          <input type="hidden" id="alertaId" />
+          <div class="field"><label>Mês</label><select id="alertaMes"><option>Julho</option><option>Agosto</option><option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option></select></div>
+          <div class="field"><label>Produto</label><select id="alertaProduto"><option>VR</option><option>Asus</option><option>BMG</option><option>Juntos</option></select></div>
+          <div class="field"><label>Frente</label><select id="alertaFrente"><option>Formação Inicial</option><option>Formação Continuada</option><option>Instrutores</option><option>Safras</option></select></div>
+          <div class="field"><label>Severidade</label><select id="alertaSeveridade"><option>Crítico</option><option>Atenção</option><option>Monitoramento</option></select></div>
+          <div class="field"><label>Responsável</label><select id="alertaResp"><option>Deborah</option><option>Laisa</option><option>Andrezza</option></select></div>
+          <div class="field"><label>Status</label><select id="alertaStatus"><option>Aberto</option><option>Em andamento</option><option>Resolvido</option></select></div>
+          <div class="field" style="grid-column: 1 / -1;"><label>Descrição do Ponto de Atenção</label><input type="text" id="alertaDesc" required /></div>
+          <div class="field" style="grid-column: 1 / -1;"><label>Plano de Ação</label><input type="text" id="alertaAcao" required /></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-light" onclick="closeModal('alertaModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Ponto de Atenção</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "konecta_governanca_deborah_v7";
+
+    const DEFAULT_STATE = {
+      editor: "Deborah (Gestão)",
+      fi: [
+        { id: "FI-001", mes: "Julho", produto: "VR", celula: "VR 01 - Retenção", instrutor: "Luana", cck: "CCK-7011", inicio: "2026-07-06", pedidoPa: 25, pedidoGordura: 30, toSelQtd: 3, toTrnQtd: 2, pctToSel: 10.0, pctToTrn: 7.4, dataPa: "2026-07-24", entregue: 22, nps: 88.5 },
+        { id: "FI-002", mes: "Julho", produto: "Asus", celula: "Asus 01 - Suporte", instrutor: "Patricia", cck: "CCK-7018", inicio: "2026-07-13", pedidoPa: 20, pedidoGordura: 24, toSelQtd: 2, toTrnQtd: 1, pctToSel: 8.3, pctToTrn: 4.5, dataPa: "2026-07-31", entregue: 19, nps: 91.0 },
+        { id: "FI-003", mes: "Agosto", produto: "BMG", celula: "BMG 01 - Crédito", instrutor: "Roberto", cck: "CCK-8004", inicio: "2026-08-03", pedidoPa: 30, pedidoGordura: 36, toSelQtd: 4, toTrnQtd: 3, pctToSel: 11.1, pctToTrn: 9.4, dataPa: "2026-08-21", entregue: 27, nps: 84.0 },
+        { id: "FI-004", mes: "Agosto", produto: "Juntos", celula: "Juntos 01 - Cobrança", instrutor: "Luana", cck: "CCK-8019", inicio: "2026-08-10", pedidoPa: 18, pedidoGordura: 22, toSelQtd: 2, toTrnQtd: 1, pctToSel: 9.1, pctToTrn: 5.0, dataPa: "2026-08-28", entregue: 17, nps: 90.2 },
+        { id: "FI-005", mes: "Setembro", produto: "VR", celula: "VR 02 - Benefícios", instrutor: "Patricia", cck: "CCK-9007", inicio: "2026-09-07", pedidoPa: 22, pedidoGordura: 26, toSelQtd: 2, toTrnQtd: 2, pctToSel: 7.7, pctToTrn: 8.3, dataPa: "2026-09-25", entregue: 20, nps: 89.4 },
+        { id: "FI-006", mes: "Setembro", produto: "Asus", celula: "Asus 02 - Pós-Venda", instrutor: "Roberto", cck: "CCK-9015", inicio: "2026-09-14", pedidoPa: 16, pedidoGordura: 20, toSelQtd: 3, toTrnQtd: 1, pctToSel: 15.0, pctToTrn: 5.9, dataPa: "2026-10-02", entregue: 15, nps: 86.5 }
+      ],
+      fc: [{"id": "FC-001", "mes": "Julho", "produto": "VR", "celula": "VR 01 - Retenção", "tema": "CX LEADER", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Cancelado", "dt_inicio": "2026-07-03", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 6, "treinados": 0, "justificado": 0, "pendentes": 6, "horas_fc": 0.0, "aderencia": 0.0, "obs": "Treinamento cancelado a pedido do RHN Thoago Possamai"}, {"id": "FC-002", "mes": "Julho", "produto": "Asus", "celula": "Asus 01 - Suporte", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-08", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 41, "treinados": 11, "justificado": 0, "pendentes": 30, "horas_fc": 33.0, "aderencia": 26.8, "obs": ""}, {"id": "FC-003", "mes": "Julho", "produto": "BMG", "celula": "BMG 01 - Crédito", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-08", "horario": "Tarde", "dias": 1, "ch_dia": 3.0, "convocados": 31, "treinados": 8, "justificado": 0, "pendentes": 23, "horas_fc": 24.0, "aderencia": 25.8, "obs": ""}, {"id": "FC-004", "mes": "Julho", "produto": "Juntos", "celula": "Juntos 01 - Cobrança", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Denise", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-14", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 21, "treinados": 16, "justificado": 0, "pendentes": 5, "horas_fc": 48.0, "aderencia": 76.2, "obs": ""}, {"id": "FC-005", "mes": "Julho", "produto": "VR", "celula": "VR 02 - Benefícios", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-14", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 59, "treinados": 21, "justificado": 0, "pendentes": 38, "horas_fc": 63.0, "aderencia": 35.6, "obs": ""}, {"id": "FC-006", "mes": "Julho", "produto": "Asus", "celula": "Asus 02 - Pós-Venda", "tema": "KPI SEM CRISE", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-16", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 21, "treinados": 9, "justificado": 0, "pendentes": 12, "horas_fc": 27.0, "aderencia": 42.9, "obs": ""}, {"id": "FC-007", "mes": "Julho", "produto": "BMG", "celula": "BMG 02 - Consignado", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Denise", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-16", "horario": "Tarde", "dias": 1, "ch_dia": 3.0, "convocados": 19, "treinados": 12, "justificado": 0, "pendentes": 7, "horas_fc": 36.0, "aderencia": 63.2, "obs": ""}, {"id": "FC-008", "mes": "Julho", "produto": "Juntos", "celula": "Juntos 02 - Atendimento", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Erivania", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-17", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 10, "treinados": 5, "justificado": 0, "pendentes": 5, "horas_fc": 15.0, "aderencia": 50.0, "obs": ""}, {"id": "FC-009", "mes": "Julho", "produto": "VR", "celula": "VR 01 - Retenção", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Erivania", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-20", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 16, "treinados": 13, "justificado": 0, "pendentes": 3, "horas_fc": 39.0, "aderencia": 81.2, "obs": ""}, {"id": "FC-010", "mes": "Julho", "produto": "Asus", "celula": "Asus 01 - Suporte", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Erivania", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-07-20", "horario": "Tarde", "dias": 1, "ch_dia": 3.0, "convocados": 9, "treinados": 5, "justificado": 0, "pendentes": 4, "horas_fc": 15.0, "aderencia": 55.6, "obs": ""}, {"id": "FC-011", "mes": "Julho", "produto": "BMG", "celula": "BMG 01 - Crédito", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Ead", "status": "Finalizado", "dt_inicio": "2026-07-22", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 43, "treinados": 15, "justificado": 10, "pendentes": 18, "horas_fc": 45.0, "aderencia": 34.9, "obs": ""}, {"id": "FC-012", "mes": "Julho", "produto": "Juntos", "celula": "Juntos 01 - Cobrança", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Cancelado", "dt_inicio": "2026-07-23", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 59, "treinados": 0, "justificado": 0, "pendentes": 59, "horas_fc": 0.0, "aderencia": 0.0, "obs": ""}, {"id": "FC-013", "mes": "Agosto", "produto": "VR", "celula": "VR 02 - Benefícios", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-11", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 48, "treinados": 11, "justificado": 1, "pendentes": 36, "horas_fc": 33.0, "aderencia": 22.9, "obs": ""}, {"id": "FC-014", "mes": "Agosto", "produto": "Asus", "celula": "Asus 02 - Pós-Venda", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Erivania", "metodologia": "Presencial", "status": "Cancelado", "dt_inicio": "2026-08-12", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 11, "treinados": 0, "justificado": 0, "pendentes": 11, "horas_fc": 0.0, "aderencia": 0.0, "obs": "Turma cancelada por motivo de sala"}, {"id": "FC-015", "mes": "Agosto", "produto": "BMG", "celula": "BMG 02 - Consignado", "tema": "LUZ CAMERA FACILITE", "acao": "FI POCKET", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-12", "horario": "Manhã", "dias": 3, "ch_dia": 7.0, "convocados": 15, "treinados": 15, "justificado": 0, "pendentes": 0, "horas_fc": 315.0, "aderencia": 100.0, "obs": "Turma que tivemos a capacitação do Plinio de do Guilherme de meta e tivemos um staff de Meta Hugo Mereda"}, {"id": "FC-016", "mes": "Agosto", "produto": "Juntos", "celula": "Juntos 02 - Atendimento", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-18", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 54, "treinados": 11, "justificado": 0, "pendentes": 43, "horas_fc": 33.0, "aderencia": 20.4, "obs": ""}, {"id": "FC-017", "mes": "Agosto", "produto": "VR", "celula": "VR 01 - Retenção", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Erivania", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-19", "horario": "Tarde", "dias": 1, "ch_dia": 3.0, "convocados": 11, "treinados": 8, "justificado": 0, "pendentes": 3, "horas_fc": 24.0, "aderencia": 72.7, "obs": ""}, {"id": "FC-018", "mes": "Agosto", "produto": "Asus", "celula": "Asus 01 - Suporte", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Erivania", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-20", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 20, "treinados": 10, "justificado": 0, "pendentes": 10, "horas_fc": 30.0, "aderencia": 50.0, "obs": "Treinamento cancelado por quorum baixo, apenas 3 gestores em sala e dois precisariam sair para uma agenda no meio do treinamento"}, {"id": "FC-019", "mes": "Agosto", "produto": "BMG", "celula": "BMG 01 - Crédito", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Ead", "status": "Cancelado", "dt_inicio": "2026-08-20", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 8, "treinados": 8, "justificado": 0, "pendentes": 0, "horas_fc": 24.0, "aderencia": 100.0, "obs": ""}, {"id": "FC-020", "mes": "Agosto", "produto": "Juntos", "celula": "Juntos 01 - Cobrança", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Denise", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-20", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 10, "treinados": 10, "justificado": 0, "pendentes": 0, "horas_fc": 30.0, "aderencia": 100.0, "obs": ""}, {"id": "FC-021", "mes": "Agosto", "produto": "VR", "celula": "VR 02 - Benefícios", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Denise", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-20", "horario": "Tarde", "dias": 1, "ch_dia": 3.0, "convocados": 15, "treinados": 9, "justificado": 0, "pendentes": 6, "horas_fc": 27.0, "aderencia": 60.0, "obs": ""}, {"id": "FC-022", "mes": "Agosto", "produto": "Asus", "celula": "Asus 02 - Pós-Venda", "tema": "EFICIÊNCIA OPERACIONAL", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-08-26", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 85, "treinados": 28, "justificado": 0, "pendentes": 57, "horas_fc": 84.0, "aderencia": 32.9, "obs": ""}, {"id": "FC-023", "mes": "Setembro", "produto": "BMG", "celula": "BMG 02 - Consignado", "tema": "GESÃO DE ALTA PERFORMANCE", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-09-15", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 54, "treinados": 9, "justificado": 0, "pendentes": 45, "horas_fc": 27.0, "aderencia": 16.7, "obs": ""}, {"id": "FC-024", "mes": "Setembro", "produto": "Juntos", "celula": "Juntos 02 - Atendimento", "tema": "GESÃO DE ALTA PERFORMANCE", "acao": "CAPACITAÇÃO", "instrutor": "Deborah", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-09-22", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 11, "treinados": 5, "justificado": 0, "pendentes": 6, "horas_fc": 15.0, "aderencia": 45.5, "obs": ""}, {"id": "FC-025", "mes": "Setembro", "produto": "VR", "celula": "VR 01 - Retenção", "tema": "GESÃO DE ALTA PERFORMANCE", "acao": "CAPACITAÇÃO", "instrutor": "Denise", "metodologia": "Presencial", "status": "Finalizado", "dt_inicio": "2026-09-22", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 14, "treinados": 9, "justificado": 0, "pendentes": 5, "horas_fc": 27.0, "aderencia": 64.3, "obs": ""}, {"id": "FC-026", "mes": "Setembro", "produto": "Asus", "celula": "Asus 01 - Suporte", "tema": "GESÃO DE ALTA PERFORMANCE", "acao": "CAPACITAÇÃO", "instrutor": "Denise", "metodologia": "Presencial", "status": "Cancelado", "dt_inicio": "2026-09-24", "horario": "Manhã", "dias": 1, "ch_dia": 3.0, "convocados": 0, "treinados": 0, "justificado": 0, "pendentes": 0, "horas_fc": 0.0, "aderencia": 0.0, "obs": ""}, {"id": "FC-027", "mes": "Setembro", "produto": "BMG", "celula": "BMG 01 - Crédito", "tema": "GESÃO DE ALTA PERFORMANCE", "acao": "CAPACITAÇÃO", "instrutor": "Denise", "metodologia": "Presencial", "status": "Cancelado", "dt_inicio": "2026-09-24", "horario": "Tarde", "dias": 1, "ch_dia": 3.0, "convocados": 0, "treinados": 0, "justificado": 0, "pendentes": 0, "horas_fc": 0.0, "aderencia": 0.0, "obs": ""}],
+      resumoObs: {
+        VR: "Acompanhamento de entregas de FI com boa retenção; reforçar adesão dos gestores nas agendas de FC.",
+        Asus: "Foco em qualidade e redução de TO de seleção; alinhar sala para evitar cancelamentos em FC.",
+        BMG: "Alto volume de horas de FC no período; monitorar % TO em safras de maior convocação.",
+        Juntos: "Excelente aderência nas turmas concluídas; manter acompanhamento próximo com supervisão."
+      },
+      instrutores: [
+        { id: "INST-01", mes: "Julho", nome: "Luana", produto: "VR", supervisora: "Laisa", qtdAcomp: 5, horasAcomp: 7.5, produtividade: 94.0, nps: 89.5, toPct: 6.2, notaPed: 9.4, pedagogico: "Ótima dinâmica prática e condução de simulações; calibrar ritmo no 1º dia." },
+        { id: "INST-02", mes: "Julho", nome: "Patricia", produto: "Asus", supervisora: "Andrezza", qtdAcomp: 4, horasAcomp: 6.0, produtividade: 91.5, nps: 91.0, toPct: 5.1, notaPed: 9.2, pedagogico: "Domínio técnico sólido e alto engajamento da turma; reforçar checkpoints de avaliação." },
+        { id: "INST-03", mes: "Agosto", nome: "Roberto", produto: "BMG", supervisora: "Laisa", qtdAcomp: 6, horasAcomp: 9.0, produtividade: 88.0, nps: 84.5, toPct: 9.8, notaPed: 8.7, pedagogico: "Boa clareza em regras de produto; trabalhar mais exemplos reais de atendimento." },
+        { id: "INST-04", mes: "Agosto", nome: "Denise", produto: "Juntos", supervisora: "Andrezza", qtdAcomp: 4, horasAcomp: 5.5, produtividade: 93.2, nps: 90.0, toPct: 4.8, notaPed: 9.3, pedagogico: "Excelente aderência ao roteiro pedagógico e feedback contínuo aos multiplicadores." },
+        { id: "INST-05", mes: "Setembro", nome: "Erivania", produto: "VR", supervisora: "Laisa", qtdAcomp: 3, horasAcomp: 4.5, produtividade: 90.0, nps: 88.0, toPct: 7.0, notaPed: 8.9, pedagogico: "Boa condução em sala; ampliar checagem individual de absorção antes do PA." }
+      ],
+      safras: [
+        { id: "SAF-01", nome: "Safra 06/07", mes: "Julho", produto: "VR", celula: "VR 01 - Retenção", instrutor: "Luana", hcIni: 25, hcAtual: 22, ativos: 22, toPct: 12.0, nps: 88.5, farol: "No Prazo", obs: "PA entregue dentro do previsto." },
+        { id: "SAF-02", nome: "Safra 13/07", mes: "Julho", produto: "Asus", celula: "Asus 01 - Suporte", instrutor: "Patricia", hcIni: 20, hcAtual: 19, ativos: 19, toPct: 5.0, nps: 91.0, farol: "No Prazo", obs: "Baixo TO e alto NPS." },
+        { id: "SAF-03", nome: "Safra 03/08", mes: "Agosto", produto: "BMG", celula: "BMG 01 - Crédito", instrutor: "Roberto", hcIni: 30, hcAtual: 27, ativos: 26, toPct: 13.3, nps: 84.0, farol: "Atenção", obs: "Acompanhar absenteísmo pós-PA." },
+        { id: "SAF-04", nome: "Safra 10/08", mes: "Agosto", produto: "Juntos", celula: "Juntos 01 - Cobrança", instrutor: "Luana", hcIni: 18, hcAtual: 17, ativos: 17, toPct: 5.6, nps: 90.2, farol: "No Prazo", obs: "Safra estável." },
+        { id: "SAF-05", nome: "Safra 07/09", mes: "Setembro", produto: "VR", celula: "VR 02 - Benefícios", instrutor: "Patricia", hcIni: 22, hcAtual: 20, ativos: 19, toPct: 13.6, nps: 89.4, farol: "Atenção", obs: "Ajuste fino na seleção de novos HCs." }
+      ],
+      alertas: [
+        { id: "ALT-01", mes: "Julho", produto: "VR", frente: "Formação Continuada", severidade: "Crítico", responsavel: "Laisa", status: "Em andamento", desc: "Cancelamento de agenda CX LEADER e baixa aderência em turmas com grande número de convocados.", acao: "Confirmar quórum e reserva de sala 48h antes com operação e RH." },
+        { id: "ALT-02", mes: "Agosto", produto: "Asus", frente: "Formação Continuada", severidade: "Crítico", responsavel: "Andrezza", desc: "Cancelamentos por indisponibilidade de sala e quórum reduzido com saída de gestores durante o treinamento.", acao: "Bloquear agenda fixa em calendário gerencial e validar sala alternativa com antecedência." },
+        { id: "ALT-03", mes: "Agosto", produto: "BMG", frente: "Safras", severidade: "Atenção", responsavel: "Laisa", desc: "Safra 03/08 em Atenção com % TO acima da média e NPS mais baixo na turma inicial.", acao: "Intensificar acompanhamento pós-PA e reforçar exemplos práticos com a instrutora/facilitador." },
+        { id: "ALT-04", mes: "Setembro", produto: "VR", frente: "Safras", severidade: "Atenção", responsavel: "Andrezza", desc: "Safra 07/09 com % TO de 13,6% após entrada da turma.", acao: "Alinhar critérios de seleção com recrutamento e acompanhar retenção semanal." }
+      ],
+      logs: [
+        { time: "Hoje · 23:36", actor: "Deborah (Gestão)", tab: "Geral", detail: "Visual digital clean aplicado com paleta oficial Konecta (#2800C8, #0F0F72, #A6B7FF, #F0FA00, #FFFFFF, #F2F0EB) e gráficos sem vermelho." }
+      ]
+    };
+
+    let state = loadState();
+    let charts = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            resumoObs: { ...DEFAULT_STATE.resumoObs, ...(parsed.resumoObs || {}) },
+            alertas: Array.isArray(parsed.alertas) ? parsed.alertas : DEFAULT_STATE.alertas
+          };
+        }
+      } catch (e) {}
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function persistState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function addLog(tab, detail) {
+      const now = new Date();
+      const stamp = now.toLocaleDateString("pt-BR") + " " + now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      state.logs.unshift({ time: stamp, actor: state.editor, tab, detail });
+      if (state.logs.length > 150) state.logs.pop();
+      persistState();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function changeEditor() {
+      state.editor = document.getElementById("currentEditor").value;
+      persistState();
+      showToast("Responsável ativo: " + state.editor);
+    }
+
+    function quickSelectProduto(prod) {
+      document.getElementById("filterProduto").value = prod;
+      syncProdutoChips();
+      renderAll();
+    }
+
+    function syncProdutoChips() {
+      const current = document.getElementById("filterProduto").value;
+      document.querySelectorAll("#productChips .prod-chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.prod === current);
+      });
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-content").forEach(s => s.classList.toggle("active", s.id === "tab-" + tabId));
+      renderAll();
+    }
+
+    function clearFilters() {
+      document.getElementById("filterMes").value = "";
+      document.getElementById("filterProduto").value = "";
+      document.getElementById("filterInstrutor").value = "";
+      document.getElementById("filterBusca").value = "";
+      syncProdutoChips();
+      renderAll();
+    }
+
+    function matchesFilters(item, instrutorField = "instrutor") {
+      const fMes = document.getElementById("filterMes").value;
+      const fProd = document.getElementById("filterProduto").value;
+      const fInst = document.getElementById("filterInstrutor").value;
+      const fBusca = document.getElementById("filterBusca").value.trim().toLowerCase();
+      if (fMes && item.mes !== fMes) return false;
+      if (fProd && item.produto !== fProd) return false;
+      if (fInst && instrutorField && (item[instrutorField] || "") !== fInst) return false;
+      if (fBusca && !JSON.stringify(item).toLowerCase().includes(fBusca)) return false;
+      return true;
+    }
+
+    function num(v, fallback = 0) {
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? n : fallback;
+    }
+
+    function recalcFcItem(item) {
+      item.convocados = Math.max(0, Math.round(num(item.convocados)));
+      item.treinados = Math.max(0, Math.round(num(item.treinados)));
+      item.justificado = Math.max(0, Math.round(num(item.justificado)));
+      item.pendentes = Math.max(0, item.convocados - item.treinados - item.justificado);
+      item.dias = Math.max(1, Math.round(num(item.dias, 1)));
+      item.chDia = Math.max(0, num(item.chDia, 0));
+      item.horasFc = Number((item.treinados * item.dias * item.chDia).toFixed(1));
+      item.aderencia = item.convocados > 0 ? Number(((item.treinados / item.convocados) * 100).toFixed(1)) : 0.0;
+    }
+
+    function renderAll() {
+      document.getElementById("currentEditor").value = state.editor;
+      syncProdutoChips();
+      renderFI();
+      renderFC();
+      renderResumo();
+      renderInstrutores();
+      renderSafras();
+      renderAlertas();
+      renderLog();
+    }
+
+    function renderFI() {
+      const rows = state.fi.filter(r => matchesFilters(r, "instrutor"));
+      const totalPa = rows.reduce((s, r) => s + num(r.pedidoPa), 0);
+      const totalGordura = rows.reduce((s, r) => s + num(r.pedidoGordura), 0);
+      const totalEntregue = rows.reduce((s, r) => s + num(r.entregue), 0);
+      const avgToSel = rows.length ? (rows.reduce((s, r) => s + num(r.pctToSel), 0) / rows.length).toFixed(1) : "0.0";
+      const avgToTrn = rows.length ? (rows.reduce((s, r) => s + num(r.pctToTrn), 0) / rows.length).toFixed(1) : "0.0";
+      const avgNps = rows.length ? (rows.reduce((s, r) => s + num(r.nps), 0) / rows.length).toFixed(1) : "0.0";
+
+      document.getElementById("fiKpis").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Quantidade Entregue (FI)</div><div class="kpi-value">${totalEntregue}</div><div class="kpi-sub">Pedido PA: ${totalPa} · c/ Gordura: ${totalGordura}</div></div>
+        <div class="kpi-card"><div class="kpi-label">% TO Seleção Médio</div><div class="kpi-value">${avgToSel}%</div><div class="kpi-sub">Rotatividade na seleção</div></div>
+        <div class="kpi-card"><div class="kpi-label">% TO Treinamento Médio</div><div class="kpi-value">${avgToTrn}%</div><div class="kpi-sub">Rotatividade durante a FI</div></div>
+        <div class="kpi-card"><div class="kpi-label">NPS Médio das Turmas</div><div class="kpi-value">${avgNps}</div><div class="kpi-sub">Satisfação Formação Inicial</div></div>
+      `;
+
+      document.getElementById("fiTableBody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.mes}</td>
+          <td><span class="badge badge-info">${r.produto}</span></td>
+          <td>${r.celula}</td>
+          <td>${r.instrutor}</td>
+          <td><strong>${r.cck}</strong></td>
+          <td>${r.inicio || "-"}</td>
+          <td>${r.pedidoPa}</td>
+          <td>${r.pedidoGordura}</td>
+          <td>${r.toSelQtd}</td>
+          <td>${r.toTrnQtd}</td>
+          <td>${num(r.pctToSel).toFixed(1)}%</td>
+          <td>${num(r.pctToTrn).toFixed(1)}%</td>
+          <td>${r.dataPa || "-"}</td>
+          <td><input type="number" class="inline-input num" value="${r.entregue}" onchange="inlineUpdateFi('${r.id}', 'entregue', this.value)" /></td>
+          <td><input type="number" step="0.1" class="inline-input num" value="${r.nps}" onchange="inlineUpdateFi('${r.id}', 'nps', this.value)" /></td>
+          <td>
+            <button class="btn-light btn-sm" onclick="openFiModal('${r.id}')">Editar</button>
+            <button class="btn-danger-soft btn-sm" onclick="deleteFi('${r.id}')">Excluir</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="16" style="text-align:center;color:var(--muted);padding:18px;">Nenhuma turma de Formação Inicial encontrada.</td></tr>`;
+
+      const prods = ["VR", "Asus", "BMG", "Juntos"];
+      buildChart("chartFiEntregas", "bar", {
+        labels: prods,
+        datasets: [
+          { label: "Pedido PA", data: prods.map(p => rows.filter(r => r.produto === p).reduce((s, r) => s + num(r.pedidoPa), 0)), backgroundColor: "#a6b7ff" },
+          { label: "Qtd. Entregue", data: prods.map(p => rows.filter(r => r.produto === p).reduce((s, r) => s + num(r.entregue), 0)), backgroundColor: "#2800c8" }
+        ]
+      });
+
+      /* Gráficos clean sem vermelho: Sky Blue, Navy Blue e Konecta Blue */
+      buildChart("chartFiToNps", "bar", {
+        labels: prods,
+        datasets: [
+          { label: "% TO Seleção", data: prods.map(p => { const s = rows.filter(r => r.produto === p); return s.length ? Number((s.reduce((a, b) => a + num(b.pctToSel), 0) / s.length).toFixed(1)) : 0; }), backgroundColor: "#a6b7ff" },
+          { label: "% TO Treinamento", data: prods.map(p => { const s = rows.filter(r => r.produto === p); return s.length ? Number((s.reduce((a, b) => a + num(b.pctToTrn), 0) / s.length).toFixed(1)) : 0; }), backgroundColor: "#0f0f72" },
+          { label: "NPS Turma", data: prods.map(p => { const s = rows.filter(r => r.produto === p); return s.length ? Number((s.reduce((a, b) => a + num(b.nps), 0) / s.length).toFixed(1)) : 0; }), backgroundColor: "#2800c8" }
+        ]
+      });
+    }
+
+    function inlineUpdateFi(id, field, val) {
+      const item = state.fi.find(x => x.id === id);
+      if (!item) return;
+      item[field] = num(val);
+      persistState();
+      addLog("Formação Inicial", `${item.cck} (${item.produto}): ${field} atualizado para ${item[field]}.`);
+      renderFI(); renderResumo();
+      showToast("FI atualizada.");
+    }
+
+    function openFiModal(id = null) {
+      const modal = document.getElementById("fiModal");
+      if (id) {
+        const r = state.fi.find(x => x.id === id);
+        document.getElementById("fiModalTitle").textContent = "Editar Turma FI — " + r.cck;
+        document.getElementById("fiId").value = r.id;
+        document.getElementById("fiMes").value = r.mes;
+        document.getElementById("fiProduto").value = r.produto;
+        document.getElementById("fiCelula").value = r.celula;
+        document.getElementById("fiInstrutor").value = r.instrutor;
+        document.getElementById("fiCck").value = r.cck;
+        document.getElementById("fiInicio").value = r.inicio;
+        document.getElementById("fiPedidoPa").value = r.pedidoPa;
+        document.getElementById("fiPedidoGordura").value = r.pedidoGordura;
+        document.getElementById("fiToSelQtd").value = r.toSelQtd;
+        document.getElementById("fiToTrnQtd").value = r.toTrnQtd;
+        document.getElementById("fiPctToSel").value = r.pctToSel;
+        document.getElementById("fiPctToTrn").value = r.pctToTrn;
+        document.getElementById("fiDataPa").value = r.dataPa;
+        document.getElementById("fiEntregue").value = r.entregue;
+        document.getElementById("fiNps").value = r.nps;
+      } else {
+        document.getElementById("fiModalTitle").textContent = "Nova Turma — Formação Inicial";
+        document.getElementById("fiId").value = "";
+        document.getElementById("fiCelula").value = "VR 01 - Retenção";
+        document.getElementById("fiInstrutor").value = "Luana";
+        document.getElementById("fiCck").value = "CCK-" + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("fiInicio").value = "2026-10-05";
+        document.getElementById("fiDataPa").value = "2026-10-23";
+        document.getElementById("fiPedidoPa").value = 20;
+        document.getElementById("fiPedidoGordura").value = 24;
+        document.getElementById("fiToSelQtd").value = 2;
+        document.getElementById("fiToTrnQtd").value = 1;
+        document.getElementById("fiPctToSel").value = 8.3;
+        document.getElementById("fiPctToTrn").value = 4.8;
+        document.getElementById("fiEntregue").value = 19;
+        document.getElementById("fiNps").value = 90.0;
+      }
+      modal.classList.add("open");
+    }
+
+    function saveFiForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("fiId").value;
+      const obj = {
+        id: id || ("FI-" + String(state.fi.length + 1).padStart(3, "0")),
+        mes: document.getElementById("fiMes").value,
+        produto: document.getElementById("fiProduto").value,
+        celula: document.getElementById("fiCelula").value.trim(),
+        instrutor: document.getElementById("fiInstrutor").value.trim(),
+        cck: document.getElementById("fiCck").value.trim(),
+        inicio: document.getElementById("fiInicio").value,
+        pedidoPa: num(document.getElementById("fiPedidoPa").value),
+        pedidoGordura: num(document.getElementById("fiPedidoGordura").value),
+        toSelQtd: num(document.getElementById("fiToSelQtd").value),
+        toTrnQtd: num(document.getElementById("fiToTrnQtd").value),
+        pctToSel: num(document.getElementById("fiPctToSel").value),
+        pctToTrn: num(document.getElementById("fiPctToTrn").value),
+        dataPa: document.getElementById("fiDataPa").value,
+        entregue: num(document.getElementById("fiEntregue").value),
+        nps: num(document.getElementById("fiNps").value)
+      };
+      if (id) {
+        state.fi[state.fi.findIndex(x => x.id === id)] = obj;
+        addLog("Formação Inicial", `Turma ${obj.cck} (${obj.produto}) editada.`);
+      } else {
+        state.fi.unshift(obj);
+        addLog("Formação Inicial", `Nova turma ${obj.cck} (${obj.produto}) cadastrada.`);
+      }
+      persistState(); closeModal("fiModal"); renderAll(); showToast("Turma FI salva!");
+    }
+
+    function deleteFi(id) {
+      state.fi = state.fi.filter(x => x.id !== id);
+      persistState(); addLog("Formação Inicial", `Turma ${id} removida.`); renderAll(); showToast("Turma removida.");
+    }
+
+    function renderFC() {
+      const rows = state.fc.filter(r => matchesFilters(r, "instrutor"));
+      rows.forEach(recalcFcItem);
+
+      const totalHorasFc = rows.reduce((s, r) => s + num(r.horasFc), 0);
+      const totalConv = rows.reduce((s, r) => s + num(r.convocados), 0);
+      const totalTrein = rows.reduce((s, r) => s + num(r.treinados), 0);
+      const totalPend = rows.reduce((s, r) => s + num(r.pendentes), 0);
+      const aderGeral = totalConv > 0 ? ((totalTrein / totalConv) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("fcKpis").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Horas de Treinamento (FC)</div><div class="kpi-value">${totalHorasFc.toFixed(1)}h</div><div class="kpi-sub">Total realizado em Formação Continuada</div></div>
+        <div class="kpi-card"><div class="kpi-label">Treinados (FC)</div><div class="kpi-value">${totalTrein}</div><div class="kpi-sub">De ${totalConv} convocados</div></div>
+        <div class="kpi-card"><div class="kpi-label">Aderência Média (FC)</div><div class="kpi-value">${aderGeral}%</div><div class="kpi-sub">Treinados / Convocados</div></div>
+        <div class="kpi-card"><div class="kpi-label">Pendentes (FC)</div><div class="kpi-value">${totalPend}</div><div class="kpi-sub">Aguardando participação / repescagem</div></div>
+      `;
+
+      document.getElementById("fcTableBody").innerHTML = rows.map(r => {
+        const badgeClass = r.status === "Cancelado" ? "badge-bad" : (r.aderencia >= 60 ? "badge-ok" : "badge-warn");
+        return `
+          <tr>
+            <td>${r.mes}</td>
+            <td><span class="badge badge-info">${r.produto}</span></td>
+            <td>${r.celula}</td>
+            <td><strong>${r.tema}</strong><br><span style="color:var(--muted);font-size:11px;">${r.acao}</span></td>
+            <td>${r.instrutor}</td>
+            <td>${r.metodologia}</td>
+            <td><select class="inline-select" onchange="inlineUpdateFc('${r.id}', 'status', this.value)"><option ${r.status === "Finalizado" ? "selected" : ""}>Finalizado</option><option ${r.status === "Em andamento" ? "selected" : ""}>Em andamento</option><option ${r.status === "Cancelado" ? "selected" : ""}>Cancelado</option></select></td>
+            <td><input type="number" class="inline-input num" value="${r.convocados}" onchange="inlineUpdateFc('${r.id}', 'convocados', this.value)" /></td>
+            <td><input type="number" class="inline-input num" value="${r.treinados}" onchange="inlineUpdateFc('${r.id}', 'treinados', this.value)" /></td>
+            <td><input type="number" class="inline-input num" value="${r.justificado}" onchange="inlineUpdateFc('${r.id}', 'justificado', this.value)" /></td>
+            <td>${r.pendentes}</td>
+            <td><input type="number" class="inline-input num" value="${r.dias}" onchange="inlineUpdateFc('${r.id}', 'dias', this.value)" /></td>
+            <td><input type="number" step="0.5" class="inline-input num" value="${r.chDia}" onchange="inlineUpdateFc('${r.id}', 'chDia', this.value)" /></td>
+            <td><strong>${num(r.horasFc).toFixed(1)}h</strong></td>
+            <td><span class="badge ${badgeClass}">${num(r.aderencia).toFixed(1)}%</span></td>
+            <td><input type="text" class="inline-input obs" value="${r.obs || ""}" onchange="inlineUpdateFc('${r.id}', 'obs', this.value)" /></td>
+            <td>
+              <button class="btn-light btn-sm" onclick="openFcModal('${r.id}')">Editar</button>
+              <button class="btn-danger-soft btn-sm" onclick="deleteFc('${r.id}')">Excluir</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="17" style="text-align:center;color:var(--muted);padding:18px;">Nenhuma demanda de Formação Continuada encontrada.</td></tr>`;
+
+      const prods = ["VR", "Asus", "BMG", "Juntos"];
+      const meses = ["Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"].filter(m => rows.some(r => r.mes === m));
+      buildChart("chartFcHoras", "bar", {
+        labels: prods,
+        datasets: [{ label: "Horas de FC (h)", data: prods.map(p => Number(rows.filter(r => r.produto === p).reduce((s, r) => s + num(r.horasFc), 0).toFixed(1))), backgroundColor: "#0f0f72" }]
+      });
+      buildChart("chartFcAderencia", "bar", {
+        labels: meses,
+        datasets: [
+          { label: "Convocados", data: meses.map(m => rows.filter(r => r.mes === m).reduce((s, r) => s + num(r.convocados), 0)), backgroundColor: "#a6b7ff" },
+          { label: "Treinados", data: meses.map(m => rows.filter(r => r.mes === m).reduce((s, r) => s + num(r.treinados), 0)), backgroundColor: "#2800c8" }
+        ]
+      });
+    }
+
+    function inlineUpdateFc(id, field, val) {
+      const item = state.fc.find(x => x.id === id);
+      if (!item) return;
+      item[field] = (field === "status" || field === "obs") ? val : num(val);
+      recalcFcItem(item);
+      persistState();
+      addLog("Formação Continuada", `${item.tema} (${item.produto}): ${field} atualizado.`);
+      renderFC(); renderResumo();
+      showToast("FC atualizada.");
+    }
+
+    function openFcModal(id = null) {
+      const modal = document.getElementById("fcModal");
+      if (id) {
+        const r = state.fc.find(x => x.id === id);
+        document.getElementById("fcModalTitle").textContent = "Editar Demanda FC — " + r.tema;
+        document.getElementById("fcId").value = r.id;
+        document.getElementById("fcMes").value = r.mes;
+        document.getElementById("fcProduto").value = r.produto;
+        document.getElementById("fcCelula").value = r.celula;
+        document.getElementById("fcTema").value = r.tema;
+        document.getElementById("fcAcao").value = r.acao;
+        document.getElementById("fcInstrutor").value = r.instrutor;
+        document.getElementById("fcMetodologia").value = r.metodologia;
+        document.getElementById("fcStatus").value = r.status;
+        document.getElementById("fcConvocados").value = r.convocados;
+        document.getElementById("fcTreinados").value = r.treinados;
+        document.getElementById("fcJustificado").value = r.justificado;
+        document.getElementById("fcDias").value = r.dias;
+        document.getElementById("fcChDia").value = r.chDia;
+        document.getElementById("fcObs").value = r.obs || "";
+      } else {
+        document.getElementById("fcModalTitle").textContent = "Nova Demanda — Formação Continuada";
+        document.getElementById("fcId").value = "";
+        document.getElementById("fcCelula").value = "VR 01 - Retenção";
+        document.getElementById("fcTema").value = "EFICIÊNCIA OPERACIONAL";
+        document.getElementById("fcAcao").value = "Capacitação";
+        document.getElementById("fcInstrutor").value = "Deborah";
+        document.getElementById("fcMetodologia").value = "Presencial";
+        document.getElementById("fcStatus").value = "Finalizado";
+        document.getElementById("fcConvocados").value = 20;
+        document.getElementById("fcTreinados").value = 15;
+        document.getElementById("fcJustificado").value = 0;
+        document.getElementById("fcDias").value = 1;
+        document.getElementById("fcChDia").value = 3;
+        document.getElementById("fcObs").value = "";
+      }
+      modal.classList.add("open");
+    }
+
+    function saveFcForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("fcId").value;
+      const obj = {
+        id: id || ("FC-" + String(state.fc.length + 1).padStart(3, "0")),
+        mes: document.getElementById("fcMes").value,
+        produto: document.getElementById("fcProduto").value,
+        celula: document.getElementById("fcCelula").value.trim(),
+        tema: document.getElementById("fcTema").value.trim(),
+        acao: document.getElementById("fcAcao").value.trim(),
+        instrutor: document.getElementById("fcInstrutor").value.trim(),
+        metodologia: document.getElementById("fcMetodologia").value,
+        status: document.getElementById("fcStatus").value,
+        convocados: num(document.getElementById("fcConvocados").value),
+        treinados: num(document.getElementById("fcTreinados").value),
+        justificado: num(document.getElementById("fcJustificado").value),
+        dias: num(document.getElementById("fcDias").value, 1),
+        chDia: num(document.getElementById("fcChDia").value, 3),
+        obs: document.getElementById("fcObs").value.trim()
+      };
+      recalcFcItem(obj);
+      if (id) {
+        state.fc[state.fc.findIndex(x => x.id === id)] = obj;
+        addLog("Formação Continuada", `Demanda ${obj.tema} (${obj.produto}) editada.`);
+      } else {
+        state.fc.unshift(obj);
+        addLog("Formação Continuada", `Nova demanda ${obj.tema} (${obj.produto}) adicionada.`);
+      }
+      persistState(); closeModal("fcModal"); renderAll(); showToast("Demanda FC salva!");
+    }
+
+    function deleteFc(id) {
+      state.fc = state.fc.filter(x => x.id !== id);
+      persistState(); addLog("Formação Continuada", `Demanda ${id} removida.`); renderAll(); showToast("Demanda removida.");
+    }
+
+    function renderResumo() {
+      const fProd = document.getElementById("filterProduto").value;
+      const fMes = document.getElementById("filterMes").value;
+      const prods = ["VR", "Asus", "BMG", "Juntos"].filter(p => !fProd || fProd === p);
+
+      document.getElementById("resumoTableBody").innerHTML = prods.map(prod => {
+        const fiSub = state.fi.filter(r => r.produto === prod && (!fMes || r.mes === fMes));
+        const fcSub = state.fc.filter(r => r.produto === prod && (!fMes || r.mes === fMes));
+        fcSub.forEach(recalcFcItem);
+
+        const pa = fiSub.reduce((s, r) => s + num(r.pedidoPa), 0);
+        const paGord = fiSub.reduce((s, r) => s + num(r.pedidoGordura), 0);
+        const entregue = fiSub.reduce((s, r) => s + num(r.entregue), 0);
+        const toSelAvg = fiSub.length ? (fiSub.reduce((s, r) => s + num(r.pctToSel), 0) / fiSub.length).toFixed(1) : "0.0";
+        const toTrnAvg = fiSub.length ? (fiSub.reduce((s, r) => s + num(r.pctToTrn), 0) / fiSub.length).toFixed(1) : "0.0";
+        const npsAvg = fiSub.length ? (fiSub.reduce((s, r) => s + num(r.nps), 0) / fiSub.length).toFixed(1) : "0.0";
+        const horasFc = fcSub.reduce((s, r) => s + num(r.horasFc), 0).toFixed(1);
+        const convFc = fcSub.reduce((s, r) => s + num(r.convocados), 0);
+        const treinFc = fcSub.reduce((s, r) => s + num(r.treinados), 0);
+        const aderFc = convFc > 0 ? ((treinFc / convFc) * 100).toFixed(1) : "0.0";
+
+        return `
+          <tr>
+            <td><span class="badge badge-info">${prod}</span></td>
+            <td><strong>${pa}</strong></td>
+            <td>${paGord}</td>
+            <td><strong style="color:var(--primary);">${entregue}</strong></td>
+            <td>${toSelAvg}% / ${toTrnAvg}%</td>
+            <td><span class="badge badge-ok">${npsAvg}</span></td>
+            <td><strong style="color:var(--purple);">${horasFc}h</strong></td>
+            <td>${aderFc}%</td>
+            <td><input type="text" class="inline-input" style="min-width:280px;" value="${state.resumoObs[prod] || ""}" onchange="updateResumoObs('${prod}', this.value)" /></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateResumoObs(prod, val) {
+      state.resumoObs[prod] = val;
+      persistState();
+      addLog("Resumo Produto & Frente", `Observação de ${prod} atualizada.`);
+      showToast("Observação salva.");
+    }
+
+    function renderInstrutores() {
+      const rows = state.instrutores.filter(r => matchesFilters(r, "nome"));
+      const fMes = document.getElementById("filterMes").value;
+
+      document.getElementById("instrutoresTableBody").innerHTML = rows.map(r => {
+        const horasFcInstr = state.fc
+          .filter(f => f.instrutor.toLowerCase() === r.nome.toLowerCase() && (!fMes || f.mes === fMes))
+          .reduce((s, f) => s + num(f.horasFc), 0)
+          .toFixed(1);
+        const entregueFiInstr = state.fi
+          .filter(f => f.instrutor.toLowerCase() === r.nome.toLowerCase() && (!fMes || f.mes === fMes))
+          .reduce((s, f) => s + num(f.entregue), 0);
+
+        return `
+          <tr>
+            <td>${r.mes}</td>
+            <td><strong>${r.nome}</strong></td>
+            <td><span class="badge badge-info">${r.produto}</span></td>
+            <td><span class="badge badge-purple">${r.supervisora}</span></td>
+            <td><input type="number" class="inline-input num" value="${r.qtdAcomp}" onchange="inlineUpdateInst('${r.id}', 'qtdAcomp', this.value)" /></td>
+            <td><input type="number" step="0.5" class="inline-input num" value="${r.horasAcomp}" onchange="inlineUpdateInst('${r.id}', 'horasAcomp', this.value)" /></td>
+            <td><input type="number" step="0.1" class="inline-input num" value="${r.produtividade}" onchange="inlineUpdateInst('${r.id}', 'produtividade', this.value)" />%</td>
+            <td><input type="number" step="0.1" class="inline-input num" value="${r.nps}" onchange="inlineUpdateInst('${r.id}', 'nps', this.value)" /></td>
+            <td><input type="number" step="0.1" class="inline-input num" value="${r.toPct}" onchange="inlineUpdateInst('${r.id}', 'toPct', this.value)" />%</td>
+            <td>${horasFcInstr}h</td>
+            <td>${entregueFiInstr}</td>
+            <td><span class="badge badge-ok">${num(r.notaPed).toFixed(1)}</span></td>
+            <td style="white-space:normal;min-width:240px;">${r.pedagogico}</td>
+            <td>
+              <button class="btn-light btn-sm" onclick="openInstrutorModal('${r.id}')">Editar</button>
+              <button class="btn-danger-soft btn-sm" onclick="deleteInstrutor('${r.id}')">Excluir</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="14" style="text-align:center;color:var(--muted);padding:18px;">Nenhum acompanhamento de instrutor encontrado.</td></tr>`;
+    }
+
+    function inlineUpdateInst(id, field, val) {
+      const item = state.instrutores.find(x => x.id === id);
+      if (!item) return;
+      item[field] = num(val);
+      persistState();
+      addLog("Acompanhamento de Instrutores", `${item.nome}: ${field} atualizado para ${item[field]}.`);
+      showToast("Acompanhamento atualizado.");
+    }
+
+    function openInstrutorModal(id = null) {
+      const modal = document.getElementById("instrutorModal");
+      if (id) {
+        const r = state.instrutores.find(x => x.id === id);
+        document.getElementById("instrutorModalTitle").textContent = "Editar Acompanhamento — " + r.nome;
+        document.getElementById("instId").value = r.id;
+        document.getElementById("instMes").value = r.mes;
+        document.getElementById("instNome").value = r.nome;
+        document.getElementById("instProduto").value = r.produto;
+        document.getElementById("instSupervisora").value = r.supervisora;
+        document.getElementById("instQtdAcomp").value = r.qtdAcomp;
+        document.getElementById("instHorasAcomp").value = r.horasAcomp;
+        document.getElementById("instProdutividade").value = r.produtividade;
+        document.getElementById("instNps").value = r.nps;
+        document.getElementById("instTo").value = r.toPct;
+        document.getElementById("instNotaPed").value = r.notaPed;
+        document.getElementById("instPedagogico").value = r.pedagogico;
+      } else {
+        document.getElementById("instrutorModalTitle").textContent = "Novo Acompanhamento de Instrutor";
+        document.getElementById("instId").value = "";
+        document.getElementById("instNome").value = "Luana";
+        document.getElementById("instProduto").value = "VR";
+        document.getElementById("instSupervisora").value = "Laisa";
+        document.getElementById("instQtdAcomp").value = 4;
+        document.getElementById("instHorasAcomp").value = 6.0;
+        document.getElementById("instProdutividade").value = 92.0;
+        document.getElementById("instNps").value = 89.0;
+        document.getElementById("instTo").value = 6.0;
+        document.getElementById("instNotaPed").value = 9.2;
+        document.getElementById("instPedagogico").value = "Acompanhamento pedagógico mensal concluído.";
+      }
+      modal.classList.add("open");
+    }
+
+    function saveInstrutorForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("instId").value;
+      const obj = {
+        id: id || ("INST-" + String(state.instrutores.length + 1).padStart(2, "0")),
+        mes: document.getElementById("instMes").value,
+        nome: document.getElementById("instNome").value.trim(),
+        produto: document.getElementById("instProduto").value,
+        supervisora: document.getElementById("instSupervisora").value,
+        qtdAcomp: num(document.getElementById("instQtdAcomp").value),
+        horasAcomp: num(document.getElementById("instHorasAcomp").value),
+        produtividade: num(document.getElementById("instProdutividade").value),
+        nps: num(document.getElementById("instNps").value),
+        toPct: num(document.getElementById("instTo").value),
+        notaPed: num(document.getElementById("instNotaPed").value),
+        pedagogico: document.getElementById("instPedagogico").value.trim()
+      };
+      if (id) {
+        state.instrutores[state.instrutores.findIndex(x => x.id === id)] = obj;
+        addLog("Acompanhamento de Instrutores", `Registro de ${obj.nome} (${obj.supervisora}) atualizado.`);
+      } else {
+        state.instrutores.unshift(obj);
+        addLog("Acompanhamento de Instrutores", `Novo acompanhamento para ${obj.nome} (${obj.supervisora}).`);
+      }
+      persistState(); closeModal("instrutorModal"); renderInstrutores(); showToast("Acompanhamento salvo!");
+    }
+
+    function deleteInstrutor(id) {
+      state.instrutores = state.instrutores.filter(x => x.id !== id);
+      persistState(); addLog("Acompanhamento de Instrutores", `Registro ${id} removido.`); renderInstrutores(); showToast("Registro removido.");
+    }
+
+    function renderSafras() {
+      const rows = state.safras.filter(r => matchesFilters(r, "instrutor"));
+      document.getElementById("safrasTableBody").innerHTML = rows.map(r => {
+        const badge = r.farol === "No Prazo" ? "badge-ok" : (r.farol === "Atenção" ? "badge-warn" : "badge-bad");
+        return `
+          <tr>
+            <td><strong>${r.nome}</strong></td>
+            <td>${r.mes}</td>
+            <td><span class="badge badge-info">${r.produto}</span></td>
+            <td>${r.celula}</td>
+            <td>${r.instrutor}</td>
+            <td>${r.hcIni}</td>
+            <td>${r.hcAtual}</td>
+            <td><strong>${r.ativos}</strong></td>
+            <td>${num(r.toPct).toFixed(1)}%</td>
+            <td>${num(r.nps).toFixed(1)}</td>
+            <td><span class="badge ${badge}">${r.farol}</span></td>
+            <td>${r.obs || "-"}</td>
+            <td>
+              <button class="btn-light btn-sm" onclick="openSafraModal('${r.id}')">Editar</button>
+              <button class="btn-danger-soft btn-sm" onclick="deleteSafra('${r.id}')">Excluir</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="13" style="text-align:center;color:var(--muted);padding:18px;">Nenhuma safra encontrada.</td></tr>`;
+    }
+
+    function openSafraModal(id = null) {
+      const modal = document.getElementById("safraModal");
+      if (id) {
+        const r = state.safras.find(x => x.id === id);
+        document.getElementById("safraModalTitle").textContent = "Editar Safra — " + r.nome;
+        document.getElementById("safraId").value = r.id;
+        document.getElementById("safraNome").value = r.nome;
+        document.getElementById("safraMes").value = r.mes;
+        document.getElementById("safraProduto").value = r.produto;
+        document.getElementById("safraCelula").value = r.celula;
+        document.getElementById("safraInstrutor").value = r.instrutor;
+        document.getElementById("safraHcIni").value = r.hcIni;
+        document.getElementById("safraHcAtual").value = r.hcAtual;
+        document.getElementById("safraAtivos").value = r.ativos;
+        document.getElementById("safraTo").value = r.toPct;
+        document.getElementById("safraNps").value = r.nps;
+        document.getElementById("safraFarol").value = r.farol;
+        document.getElementById("safraObs").value = r.obs || "";
+      } else {
+        document.getElementById("safraModalTitle").textContent = "Nova Safra";
+        document.getElementById("safraId").value = "";
+        document.getElementById("safraNome").value = "Safra 05/10";
+        document.getElementById("safraMes").value = "Outubro";
+        document.getElementById("safraProduto").value = "VR";
+        document.getElementById("safraCelula").value = "VR 01 - Retenção";
+        document.getElementById("safraInstrutor").value = "Luana";
+        document.getElementById("safraHcIni").value = 24;
+        document.getElementById("safraHcAtual").value = 22;
+        document.getElementById("safraAtivos").value = 21;
+        document.getElementById("safraTo").value = 8.3;
+        document.getElementById("safraNps").value = 90.0;
+        document.getElementById("safraFarol").value = "No Prazo";
+        document.getElementById("safraObs").value = "";
+      }
+      modal.classList.add("open");
+    }
+
+    function saveSafraForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("safraId").value;
+      const obj = {
+        id: id || ("SAF-" + String(state.safras.length + 1).padStart(2, "0")),
+        nome: document.getElementById("safraNome").value.trim(),
+        mes: document.getElementById("safraMes").value,
+        produto: document.getElementById("safraProduto").value,
+        celula: document.getElementById("safraCelula").value.trim(),
+        instrutor: document.getElementById("safraInstrutor").value.trim(),
+        hcIni: num(document.getElementById("safraHcIni").value),
+        hcAtual: num(document.getElementById("safraHcAtual").value),
+        ativos: num(document.getElementById("safraAtivos").value),
+        toPct: num(document.getElementById("safraTo").value),
+        nps: num(document.getElementById("safraNps").value),
+        farol: document.getElementById("safraFarol").value,
+        obs: document.getElementById("safraObs").value.trim()
+      };
+      if (id) {
+        state.safras[state.safras.findIndex(x => x.id === id)] = obj;
+        addLog("Acompanhamento de Safras", `${obj.nome} (${obj.produto}) atualizada.`);
+      } else {
+        state.safras.unshift(obj);
+        addLog("Acompanhamento de Safras", `Nova safra ${obj.nome} (${obj.produto}) cadastrada.`);
+      }
+      persistState(); closeModal("safraModal"); renderSafras(); showToast("Safra salva!");
+    }
+
+    function deleteSafra(id) {
+      state.safras = state.safras.filter(x => x.id !== id);
+      persistState(); addLog("Acompanhamento de Safras", `Safra ${id} removida.`); renderSafras(); showToast("Safra removida.");
+    }
+
+    function renderAlertas() {
+      const rows = state.alertas.filter(r => matchesFilters(r, null));
+      const criticos = rows.filter(r => r.severidade === "Crítico" && r.status !== "Resolvido").length;
+      const atencao = rows.filter(r => r.severidade === "Atenção" && r.status !== "Resolvido").length;
+      const resolvidos = rows.filter(r => r.status === "Resolvido").length;
+
+      document.getElementById("alertasSummaryCards").innerHTML = `
+        <div class="alert-card">
+          <span class="badge badge-bad">Críticos Ativos</span>
+          <div class="alert-card-title">${criticos} ponto(s) crítico(s)</div>
+          <p class="alert-card-text">Exigem ação imediata com liderança operacional e supervisão.</p>
+        </div>
+        <div class="alert-card warn">
+          <span class="badge badge-warn">Em Atenção</span>
+          <div class="alert-card-title">${atencao} ponto(s) em atenção</div>
+          <p class="alert-card-text">Acompanhamento preventivo de retenção, adesão e quórum.</p>
+        </div>
+        <div class="alert-card ok">
+          <span class="badge badge-ok">Resolvidos</span>
+          <div class="alert-card-title">${resolvidos} ponto(s) concluído(s)</div>
+          <p class="alert-card-text">Ações encerradas e monitoradas no ciclo vigente.</p>
+        </div>
+      `;
+
+      document.getElementById("alertasTableBody").innerHTML = rows.map(r => {
+        const sevBadge = r.severidade === "Crítico" ? "badge-bad" : (r.severidade === "Atenção" ? "badge-warn" : "badge-info");
+        return `
+          <tr>
+            <td>${r.mes}</td>
+            <td><span class="badge badge-info">${r.produto}</span></td>
+            <td>${r.frente}</td>
+            <td><span class="badge ${sevBadge}">${r.severidade}</span></td>
+            <td style="white-space:normal;min-width:230px;"><strong>${r.desc}</strong></td>
+            <td style="white-space:normal;min-width:230px;">${r.acao}</td>
+            <td>${r.responsavel}</td>
+            <td>
+              <select class="inline-select" onchange="inlineUpdateAlerta('${r.id}', 'status', this.value)">
+                <option ${r.status === "Aberto" ? "selected" : ""}>Aberto</option>
+                <option ${r.status === "Em andamento" ? "selected" : ""}>Em andamento</option>
+                <option ${r.status === "Resolvido" ? "selected" : ""}>Resolvido</option>
+              </select>
+            </td>
+            <td>
+              <button class="btn-light btn-sm" onclick="openAlertaModal('${r.id}')">Editar</button>
+              <button class="btn-danger-soft btn-sm" onclick="deleteAlerta('${r.id}')">Excluir</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:18px;">Nenhum ponto de atenção encontrado.</td></tr>`;
+    }
+
+    function inlineUpdateAlerta(id, field, val) {
+      const item = state.alertas.find(x => x.id === id);
+      if (!item) return;
+      item[field] = val;
+      persistState();
+      addLog("Pontos de Atenção", `${item.produto} (${item.frente}): ${field} alterado para ${val}.`);
+      renderAlertas();
+      showToast("Ponto de atenção atualizado.");
+    }
+
+    function openAlertaModal(id = null) {
+      const modal = document.getElementById("alertaModal");
+      if (id) {
+        const r = state.alertas.find(x => x.id === id);
+        document.getElementById("alertaModalTitle").textContent = "Editar Ponto de Atenção";
+        document.getElementById("alertaId").value = r.id;
+        document.getElementById("alertaMes").value = r.mes;
+        document.getElementById("alertaProduto").value = r.produto;
+        document.getElementById("alertaFrente").value = r.frente;
+        document.getElementById("alertaSeveridade").value = r.severidade;
+        document.getElementById("alertaResp").value = r.responsavel;
+        document.getElementById("alertaStatus").value = r.status;
+        document.getElementById("alertaDesc").value = r.desc;
+        document.getElementById("alertaAcao").value = r.acao;
+      } else {
+        document.getElementById("alertaModalTitle").textContent = "Novo Ponto de Atenção";
+        document.getElementById("alertaId").value = "";
+        document.getElementById("alertaMes").value = "Outubro";
+        document.getElementById("alertaProduto").value = "VR";
+        document.getElementById("alertaFrente").value = "Formação Continuada";
+        document.getElementById("alertaSeveridade").value = "Atenção";
+        document.getElementById("alertaResp").value = "Laisa";
+        document.getElementById("alertaStatus").value = "Aberto";
+        document.getElementById("alertaDesc").value = "";
+        document.getElementById("alertaAcao").value = "";
+      }
+      modal.classList.add("open");
+    }
+
+    function saveAlertaForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("alertaId").value;
+      const obj = {
+        id: id || ("ALT-" + String(state.alertas.length + 1).padStart(2, "0")),
+        mes: document.getElementById("alertaMes").value,
+        produto: document.getElementById("alertaProduto").value,
+        frente: document.getElementById("alertaFrente").value,
+        severidade: document.getElementById("alertaSeveridade").value,
+        responsavel: document.getElementById("alertaResp").value,
+        status: document.getElementById("alertaStatus").value,
+        desc: document.getElementById("alertaDesc").value.trim(),
+        acao: document.getElementById("alertaAcao").value.trim()
+      };
+      if (id) {
+        state.alertas[state.alertas.findIndex(x => x.id === id)] = obj;
+        addLog("Pontos de Atenção", `Alerta ${obj.produto} (${obj.frente}) editado.`);
+      } else {
+        state.alertas.unshift(obj);
+        addLog("Pontos de Atenção", `Novo alerta em ${obj.produto} (${obj.frente}) cadastrado.`);
+      }
+      persistState(); closeModal("alertaModal"); renderAlertas(); showToast("Ponto de atenção salvo!");
+    }
+
+    function deleteAlerta(id) {
+      state.alertas = state.alertas.filter(x => x.id !== id);
+      persistState(); addLog("Pontos de Atenção", `Alerta ${id} removido.`); renderAlertas(); showToast("Alerta removido.");
+    }
+
+    function renderLog() {
+      document.getElementById("logTableBody").innerHTML = state.logs.map(l => `
+        <tr><td>${l.time}</td><td><strong>${l.actor}</strong></td><td><span class="badge badge-info">${l.tab}</span></td><td>${l.detail}</td></tr>
+      `).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px;">Sem registros no log.</td></tr>`;
+    }
+
+    function clearLog() { state.logs = []; persistState(); renderLog(); showToast("Log limpo."); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    const digitalValueLabelsPlugin = {
+      id: "digitalValueLabelsPlugin",
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        ctx.save();
+        ctx.font = '700 11px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = "#080846";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+
+        chart.data.datasets.forEach((dataset, datasetIndex) => {
+          const meta = chart.getDatasetMeta(datasetIndex);
+          if (!meta || meta.hidden) return;
+          meta.data.forEach((barElement, index) => {
+            const rawVal = dataset.data[index];
+            if (rawVal === null || rawVal === undefined) return;
+            const numVal = Number(rawVal);
+            if (!Number.isFinite(numVal) || numVal === 0) return;
+
+            const labelText = String(dataset.label || "");
+            const formatted = labelText.includes("%")
+              ? `${numVal.toFixed(1)}%`
+              : (labelText.includes("(h)") ? `${numVal.toFixed(1)}h` : `${rawVal}`);
+
+            const pos = barElement.tooltipPosition ? barElement.tooltipPosition() : { x: barElement.x, y: barElement.y };
+            ctx.fillText(formatted, pos.x, pos.y - 5);
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    function buildChart(canvasId, type, data) {
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+      if (charts[canvasId]) charts[canvasId].destroy();
+      charts[canvasId] = new Chart(ctx, {
+        type,
+        data,
+        plugins: [digitalValueLabelsPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: {
+            padding: { top: 18, right: 8, left: 8, bottom: 2 }
+          },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: "#0a0a52", font: { weight: "700", size: 11.5 }, boxWidth: 12, padding: 14 }
+            }
+          },
+          scales: {
+            x: {
+              border: { display: false },
+              grid: { display: false },
+              ticks: { color: "#0a0a52", font: { weight: "700", size: 11.5 } }
+            },
+            y: {
+              display: false,
+              beginAtZero: true,
+              border: { display: false },
+              grid: { display: false },
+              ticks: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "governanca-konecta-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      addLog("Backup", "Arquivo JSON exportado.");
+      renderLog();
+      showToast("Backup JSON exportado.");
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = {
+            ...DEFAULT_STATE,
+            ...parsed,
+            resumoObs: { ...DEFAULT_STATE.resumoObs, ...(parsed.resumoObs || {}) },
+            alertas: Array.isArray(parsed.alertas) ? parsed.alertas : DEFAULT_STATE.alertas
+          };
+          persistState();
+          addLog("Backup", `Dados importados de ${file.name}.`);
+          renderAll();
+          showToast("Dados importados com sucesso!");
+        } catch (err) { showToast("Arquivo JSON inválido."); }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function resetDemoData() {
+      if (!confirm("Deseja restaurar os dados iniciais do portal?")) return;
+      state = structuredClone(DEFAULT_STATE);
+      persistState();
+      renderAll();
+      showToast("Base restaurada.");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
